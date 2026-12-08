@@ -1,282 +1,849 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>First Month: your first 30 days in a new city, solved</title>
-<meta name="description" content="First Month gives every newcomer a personalized, step-by-step 30-day plan for their new city. Arrive. Follow. Belong.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Nunito+Sans:wght@400;600;700&display=swap" rel="stylesheet">
-<style>
-:root{
-  --milk:#FBF9F4; --sand:#F1EBDD; --sage:#8FA998; --sage-soft:#DCE6DD; --forest:#3E5A4A;
-  --ink:#2B3A33; --muted:#66756C; --blush:#F0D9D4; --sky:#D5E3EC; --line:#E3DCCB;
-  --serif:'Fraunces',Georgia,serif; --sans:'Nunito Sans',system-ui,-apple-system,'Segoe UI',sans-serif;
-}
-*{box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{margin:0;background:var(--milk);color:var(--ink);font-family:var(--sans);font-size:17px;line-height:1.6}
-h1,h2,h3{font-family:var(--serif);font-weight:600;line-height:1.15;margin:0;color:var(--forest)}
-h1{font-size:clamp(2.4rem,5.5vw,3.9rem);letter-spacing:-.01em}
-h2{font-size:clamp(1.8rem,3.5vw,2.5rem);letter-spacing:-.005em}
-h3{font-size:1.25rem}
-p{margin:0}
-a{color:inherit}
-.wrap{max-width:1080px;margin:0 auto;padding:0 24px}
-section{padding:88px 0}
-.lead{color:var(--muted);font-size:1.1rem;max-width:560px}
-:focus-visible{outline:3px solid var(--forest);outline-offset:3px;border-radius:6px}
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>First Month: your first 30 days in a new city, solved</title>
+  <meta name="description"
+    content="First Month gives every newcomer a personalized, step-by-step 30-day plan for their new city. Arrive. Follow. Belong.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Nunito+Sans:wght@400;600;700&display=swap"
+    rel="stylesheet">
+  <style>
+    :root {
+      --milk: #FBF9F4;
+      --sand: #F1EBDD;
+      --sage: #8FA998;
+      --sage-soft: #DCE6DD;
+      --forest: #3E5A4A;
+      --ink: #2B3A33;
+      --muted: #66756C;
+      --blush: #F0D9D4;
+      --sky: #D5E3EC;
+      --line: #E3DCCB;
+      --serif: 'Fraunces', Georgia, serif;
+      --sans: 'Nunito Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
+    }
 
-/* buttons */
-.btn{display:inline-block;font:700 1rem var(--sans);text-decoration:none;border:2px solid var(--forest);border-radius:999px;padding:13px 28px;cursor:pointer;transition:background .2s,color .2s}
-.btn-solid{background:var(--forest);color:var(--milk)}
-.btn-solid:hover{background:#2E4639}
-.btn-line{background:transparent;color:var(--forest)}
-.btn-line:hover{background:var(--sage-soft)}
+    * {
+      box-sizing: border-box
+    }
 
-/* nav */
-header{position:sticky;top:0;z-index:5;background:rgba(251,249,244,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
-.nav{display:flex;align-items:center;justify-content:space-between;height:68px}
-.logo{font-family:var(--serif);font-weight:600;font-size:1.4rem;color:var(--forest);text-decoration:none;display:flex;align-items:center;gap:10px}
-.logo i{width:28px;height:28px;border-radius:50%;background:var(--sage);display:inline-block;position:relative}
-.logo i::after{content:"";position:absolute;inset:7px;border-radius:50%;background:var(--milk)}
-.links{display:flex;gap:28px;align-items:center}
-.links a{text-decoration:none;font-weight:600;color:var(--muted)}
-.links a:hover{color:var(--forest)}
-.links .btn{padding:9px 20px;color:var(--milk)}
-.links .btn:hover{color:var(--milk)}
+    html {
+      scroll-behavior: smooth
+    }
 
-/* hero */
-.hero{padding:72px 0 88px;background:linear-gradient(180deg,var(--sage-soft) 0%,var(--milk) 100%)}
-.hero .wrap{display:grid;grid-template-columns:1.15fr .85fr;gap:48px;align-items:center}
-.tag{font-family:var(--serif);font-size:1.25rem;color:var(--forest);margin:18px 0 14px}
-.hero .lead{margin-bottom:30px}
-.actions{display:flex;gap:14px;flex-wrap:wrap}
-.phone{width:290px;margin:0 auto;background:var(--milk);border:8px solid var(--forest);border-radius:38px;padding:22px 16px 18px;box-shadow:0 18px 40px rgba(62,90,74,.18)}
-.phone h4{font:600 1.15rem var(--serif);color:var(--forest);margin:0 0 2px}
-.phone small{color:var(--muted);font-size:.82rem}
-.bar{height:8px;border-radius:99px;background:var(--sand);margin:12px 0 16px;overflow:hidden}
-.bar b{display:block;height:100%;width:40%;background:var(--sage)}
-.task{display:flex;gap:10px;align-items:flex-start;padding:10px 12px;border-radius:14px;margin-bottom:8px;font-size:.88rem;line-height:1.35}
-.task em{font-style:normal;font-weight:700;display:block}
-.task span{color:var(--muted);font-size:.78rem}
-.task .dot{flex:none;width:18px;height:18px;border-radius:50%;border:2px solid var(--forest);margin-top:2px}
-.task.done .dot{background:var(--forest)}
-.task.done em{text-decoration:line-through;color:var(--muted)}
-.t1{background:var(--sky)}.t2{background:var(--blush)}.t3{background:var(--sand)}.t4{background:var(--sage-soft)}
+    body {
+      margin: 0;
+      background: var(--milk);
+      color: var(--ink);
+      font-family: var(--sans);
+      font-size: 17px;
+      line-height: 1.6
+    }
 
-/* steps */
-.head{margin-bottom:44px}
-.head .lead{margin-top:12px}
-.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
-.step{background:var(--sand);border-radius:22px;padding:30px 28px}
-.step .n{width:40px;height:40px;border-radius:50%;background:var(--forest);color:var(--milk);display:grid;place-items:center;font:600 1.1rem var(--serif);margin-bottom:18px}
-.step h3{margin-bottom:8px}
-.step p{color:var(--muted)}
+    h1,
+    h2,
+    h3 {
+      font-family: var(--serif);
+      font-weight: 600;
+      line-height: 1.15;
+      margin: 0;
+      color: var(--forest)
+    }
 
-/* features */
-.features{background:var(--sand)}
-.grid{display:grid;grid-template-columns:repeat(6,1fr);gap:20px}
-.card{background:var(--milk);border-radius:22px;padding:28px;grid-column:span 2}
-.card.wide{grid-column:span 3}
-.card .ic{width:44px;height:44px;border-radius:14px;margin-bottom:16px;display:grid;place-items:center;font-size:1.3rem}
-.card h3{margin-bottom:8px}
-.card p{color:var(--muted)}
-.c1 .ic{background:var(--sage-soft)}.c2 .ic{background:var(--sky)}.c3 .ic{background:var(--blush)}.c4 .ic{background:var(--sage-soft)}.c5 .ic{background:var(--sky)}
+    h1 {
+      font-size: clamp(2.4rem, 5.5vw, 3.9rem);
+      letter-spacing: -.01em
+    }
 
-/* pricing */
-.plans{display:grid;grid-template-columns:repeat(2,1fr);gap:24px;max-width:820px}
-.plan{border:2px solid var(--line);border-radius:26px;padding:36px 32px;background:var(--milk)}
-.plan.pro{background:var(--forest);border-color:var(--forest);color:var(--milk)}
-.plan.pro h3,.plan.pro .price{color:var(--milk)}
-.price{font:600 2.3rem var(--serif);color:var(--forest);margin:10px 0 4px}
-.price small{font:400 1rem var(--sans);opacity:.8}
-.plan ul{list-style:none;padding:0;margin:20px 0 28px}
-.plan li{padding:7px 0 7px 28px;position:relative}
-.plan li::before{content:"";position:absolute;left:4px;top:15px;width:10px;height:6px;border-left:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(-45deg)}
-.plan.pro .btn{background:var(--milk);color:var(--forest);border-color:var(--milk)}
-.plan.pro .btn:hover{background:var(--sage-soft)}
-.note{margin-top:18px;color:var(--muted);font-size:.95rem}
+    h2 {
+      font-size: clamp(1.8rem, 3.5vw, 2.5rem);
+      letter-spacing: -.005em
+    }
 
-/* partners */
-.partners{background:linear-gradient(135deg,var(--sky),var(--blush))}
-.partners .wrap{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center}
-.pl{display:grid;gap:14px}
-.pl div{background:rgba(251,249,244,.75);border-radius:18px;padding:18px 22px}
-.pl b{display:block;color:var(--forest)}
-.pl span{color:var(--muted);font-size:.95rem}
-.partners .btn{margin-top:26px}
+    h3 {
+      font-size: 1.25rem
+    }
 
-/* cta */
-.cta{text-align:center}
-.cta .lead{margin:14px auto 30px}
-.form{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
-.form input{font:inherit;padding:13px 22px;border-radius:999px;border:2px solid var(--line);background:#fff;min-width:280px;color:var(--ink)}
-.form input:focus{outline:none;border-color:var(--sage)}
+    p {
+      margin: 0
+    }
 
-footer{background:var(--forest);color:var(--sage-soft);padding:44px 0}
-footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;align-items:center}
-footer .logo{color:var(--milk)}
-footer .logo i{background:var(--sage)}
-footer .logo i::after{background:var(--forest)}
-footer nav{display:flex;gap:24px}
-footer a{text-decoration:none}
-footer a:hover{color:var(--milk)}
-footer small{display:block;width:100%;opacity:.7;margin-top:6px}
+    a {
+      color: inherit
+    }
 
-@media(max-width:860px){
-  section{padding:64px 0}
-  .hero .wrap,.partners .wrap{grid-template-columns:1fr}
-  .steps,.plans{grid-template-columns:1fr}
-  .grid{grid-template-columns:1fr}
-  .card,.card.wide{grid-column:auto}
-  .links a:not(.btn){display:none}
-}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
-</style>
+    .wrap {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 0 24px
+    }
+
+    section {
+      padding: 88px 0
+    }
+
+    .lead {
+      color: var(--muted);
+      font-size: 1.1rem;
+      max-width: 560px
+    }
+
+    :focus-visible {
+      outline: 3px solid var(--forest);
+      outline-offset: 3px;
+      border-radius: 6px
+    }
+
+    /* buttons */
+    .btn {
+      display: inline-block;
+      font: 700 1rem var(--sans);
+      text-decoration: none;
+      border: 2px solid var(--forest);
+      border-radius: 999px;
+      padding: 13px 28px;
+      cursor: pointer;
+      transition: background .2s, color .2s
+    }
+
+    .btn-solid {
+      background: var(--forest);
+      color: var(--milk)
+    }
+
+    .btn-solid:hover {
+      background: #2E4639
+    }
+
+    .btn-line {
+      background: transparent;
+      color: var(--forest)
+    }
+
+    .btn-line:hover {
+      background: var(--sage-soft)
+    }
+
+    /* nav */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 5;
+      background: rgba(251, 249, 244, .92);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--line)
+    }
+
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 68px
+    }
+
+    .logo {
+      font-family: var(--serif);
+      font-weight: 600;
+      font-size: 1.4rem;
+      color: var(--forest);
+      text-decoration: none;
+      display: flex;
+      align-items: center;
+      gap: 10px
+    }
+
+    .logo i {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: var(--sage);
+      display: inline-block;
+      position: relative
+    }
+
+    .logo i::after {
+      content: "";
+      position: absolute;
+      inset: 7px;
+      border-radius: 50%;
+      background: var(--milk)
+    }
+
+    .links {
+      display: flex;
+      gap: 28px;
+      align-items: center
+    }
+
+    .links a {
+      text-decoration: none;
+      font-weight: 600;
+      color: var(--muted)
+    }
+
+    .links a:hover {
+      color: var(--forest)
+    }
+
+    .links .btn {
+      padding: 9px 20px;
+      color: var(--milk)
+    }
+
+    .links .btn:hover {
+      color: var(--milk)
+    }
+
+    /* hero */
+    .hero {
+      padding: 72px 0 88px;
+      background: linear-gradient(180deg, var(--sage-soft) 0%, var(--milk) 100%)
+    }
+
+    .hero .wrap {
+      display: grid;
+      grid-template-columns: 1.15fr .85fr;
+      gap: 48px;
+      align-items: center
+    }
+
+    .tag {
+      font-family: var(--serif);
+      font-size: 1.25rem;
+      color: var(--forest);
+      margin: 18px 0 14px
+    }
+
+    .hero .lead {
+      margin-bottom: 30px
+    }
+
+    .actions {
+      display: flex;
+      gap: 14px;
+      flex-wrap: wrap
+    }
+
+    .phone {
+      width: 290px;
+      margin: 0 auto;
+      background: var(--milk);
+      border: 8px solid var(--forest);
+      border-radius: 38px;
+      padding: 22px 16px 18px;
+      box-shadow: 0 18px 40px rgba(62, 90, 74, .18)
+    }
+
+    .phone h4 {
+      font: 600 1.15rem var(--serif);
+      color: var(--forest);
+      margin: 0 0 2px
+    }
+
+    .phone small {
+      color: var(--muted);
+      font-size: .82rem
+    }
+
+    .bar {
+      height: 8px;
+      border-radius: 99px;
+      background: var(--sand);
+      margin: 12px 0 16px;
+      overflow: hidden
+    }
+
+    .bar b {
+      display: block;
+      height: 100%;
+      width: 40%;
+      background: var(--sage)
+    }
+
+    .task {
+      display: flex;
+      gap: 10px;
+      align-items: flex-start;
+      padding: 10px 12px;
+      border-radius: 14px;
+      margin-bottom: 8px;
+      font-size: .88rem;
+      line-height: 1.35
+    }
+
+    .task em {
+      font-style: normal;
+      font-weight: 700;
+      display: block
+    }
+
+    .task span {
+      color: var(--muted);
+      font-size: .78rem
+    }
+
+    .task .dot {
+      flex: none;
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      border: 2px solid var(--forest);
+      margin-top: 2px
+    }
+
+    .task.done .dot {
+      background: var(--forest)
+    }
+
+    .task.done {
+      background: #C9DACD
+    }
+
+    .task.done em {
+      text-decoration: line-through;
+      color: var(--muted)
+    }
+
+    .t1 {
+      background: var(--sky)
+    }
+
+    .t2 {
+      background: var(--blush)
+    }
+
+    .t3 {
+      background: var(--sand)
+    }
+
+    .t4 {
+      background: var(--sage-soft)
+    }
+
+    /* steps */
+    .head {
+      margin-bottom: 44px
+    }
+
+    .head .lead {
+      margin-top: 12px
+    }
+
+    .steps {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px
+    }
+
+    .step {
+      background: var(--sand);
+      border-radius: 22px;
+      padding: 30px 28px
+    }
+
+    .step .n {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: var(--forest);
+      color: var(--milk);
+      display: grid;
+      place-items: center;
+      font: 600 1.1rem var(--serif);
+      margin-bottom: 18px
+    }
+
+    .step h3 {
+      margin-bottom: 8px
+    }
+
+    .step p {
+      color: var(--muted)
+    }
+
+    /* features */
+    .features {
+      background: var(--sand)
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 20px
+    }
+
+    .card {
+      background: var(--milk);
+      border-radius: 22px;
+      padding: 28px;
+      grid-column: span 2
+    }
+
+    .card.wide {
+      grid-column: span 3
+    }
+
+    .card .ic {
+      width: 44px;
+      height: 44px;
+      border-radius: 14px;
+      margin-bottom: 16px;
+      display: grid;
+      place-items: center;
+      font-size: 1.3rem
+    }
+
+    .card h3 {
+      margin-bottom: 8px
+    }
+
+    .card p {
+      color: var(--muted)
+    }
+
+    .c1 .ic {
+      background: var(--sage-soft)
+    }
+
+    .c2 .ic {
+      background: var(--sky)
+    }
+
+    .c3 .ic {
+      background: var(--blush)
+    }
+
+    .c4 .ic {
+      background: var(--sage-soft)
+    }
+
+    .c5 .ic {
+      background: var(--sky)
+    }
+
+    /* pricing */
+    .plans {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 24px;
+      max-width: 820px
+    }
+
+    .plan {
+      border: 2px solid var(--line);
+      border-radius: 26px;
+      padding: 36px 32px;
+      background: var(--milk)
+    }
+
+    .plan.pro {
+      background: var(--forest);
+      border-color: var(--forest);
+      color: var(--milk)
+    }
+
+    .plan.pro h3,
+    .plan.pro .price {
+      color: var(--milk)
+    }
+
+    .price {
+      font: 600 2.3rem var(--serif);
+      color: var(--forest);
+      margin: 10px 0 4px
+    }
+
+    .price small {
+      font: 400 1rem var(--sans);
+      opacity: .8
+    }
+
+    .plan ul {
+      list-style: none;
+      padding: 0;
+      margin: 20px 0 28px
+    }
+
+    .plan li {
+      padding: 7px 0 7px 28px;
+      position: relative
+    }
+
+    .plan li::before {
+      content: "";
+      position: absolute;
+      left: 4px;
+      top: 15px;
+      width: 10px;
+      height: 6px;
+      border-left: 2px solid currentColor;
+      border-bottom: 2px solid currentColor;
+      transform: rotate(-45deg)
+    }
+
+    .plan.pro .btn {
+      background: var(--milk);
+      color: var(--forest);
+      border-color: var(--milk)
+    }
+
+    .plan.pro .btn:hover {
+      background: var(--sage-soft)
+    }
+
+    .note {
+      margin-top: 18px;
+      color: var(--muted);
+      font-size: .95rem
+    }
+
+    /* partners */
+    .partners {
+      background: linear-gradient(135deg, var(--sky), var(--blush))
+    }
+
+    .partners .wrap {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 48px;
+      align-items: center
+    }
+
+    .pl {
+      display: grid;
+      gap: 14px
+    }
+
+    .pl div {
+      background: rgba(251, 249, 244, .75);
+      border-radius: 18px;
+      padding: 18px 22px
+    }
+
+    .pl b {
+      display: block;
+      color: var(--forest)
+    }
+
+    .pl span {
+      color: var(--muted);
+      font-size: .95rem
+    }
+
+    .partners .btn {
+      margin-top: 26px
+    }
+
+    /* cta */
+    .cta {
+      text-align: center
+    }
+
+    .cta .lead {
+      margin: 14px auto 30px
+    }
+
+    .form {
+      display: flex;
+      gap: 12px;
+      justify-content: center;
+      flex-wrap: wrap
+    }
+
+    .form input {
+      font: inherit;
+      padding: 13px 22px;
+      border-radius: 999px;
+      border: 2px solid var(--line);
+      background: #fff;
+      min-width: 280px;
+      color: var(--ink)
+    }
+
+    .form input:focus {
+      outline: none;
+      border-color: var(--sage)
+    }
+
+    footer {
+      background: var(--forest);
+      color: var(--sage-soft);
+      padding: 44px 0
+    }
+
+    footer .wrap {
+      display: flex;
+      justify-content: space-between;
+      gap: 20px;
+      flex-wrap: wrap;
+      align-items: center
+    }
+
+    footer .logo {
+      color: var(--milk)
+    }
+
+    footer .logo i {
+      background: var(--sage)
+    }
+
+    footer .logo i::after {
+      background: var(--forest)
+    }
+
+    footer nav {
+      display: flex;
+      gap: 24px
+    }
+
+    footer a {
+      text-decoration: none
+    }
+
+    footer a:hover {
+      color: var(--milk)
+    }
+
+    footer small {
+      display: block;
+      width: 100%;
+      opacity: .7;
+      margin-top: 6px
+    }
+
+    @media(max-width:860px) {
+      section {
+        padding: 64px 0
+      }
+
+      .hero .wrap,
+      .partners .wrap {
+        grid-template-columns: 1fr
+      }
+
+      .steps,
+      .plans {
+        grid-template-columns: 1fr
+      }
+
+      .grid {
+        grid-template-columns: 1fr
+      }
+
+      .card,
+      .card.wide {
+        grid-column: auto
+      }
+
+      .links a:not(.btn) {
+        display: none
+      }
+    }
+
+    @media(prefers-reduced-motion:reduce) {
+      html {
+        scroll-behavior: auto
+      }
+
+      * {
+        transition: none !important
+      }
+    }
+  </style>
 </head>
+
 <body>
 
-<header>
-  <div class="wrap nav">
-    <a class="logo" href="#top"><i></i>First Month</a>
-    <nav class="links" aria-label="Main">
-      <a href="#how">How it works</a>
-      <a href="#features">Features</a>
-      <a href="#pricing">Pricing</a>
-      <a href="#partners">Partners</a>
-      <a class="btn btn-solid" href="#join">Get early access</a>
-    </nav>
-  </div>
-</header>
-
-<main id="top">
-<section class="hero">
-  <div class="wrap">
-    <div>
-      <h1>Your first 30 days in a new city, solved.</h1>
-      <p class="tag">Arrive. Follow. Belong.</p>
-      <p class="lead">SIM card, bank account, registration, transport, insurance. First Month puts every task in the right order, with deadlines, documents and clear steps for your city.</p>
-      <div class="actions">
+  <header>
+    <div class="wrap nav">
+      <a class="logo" href="#top"><i></i>First Month</a>
+      <nav class="links" aria-label="Main">
+        <a href="#how">How it works</a>
+        <a href="#features">Features</a>
+        <a href="#pricing">Pricing</a>
+        <a href="#partners">Partners</a>
         <a class="btn btn-solid" href="#join">Get early access</a>
-        <a class="btn btn-line" href="#how">See how it works</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="wrap">
+        <div>
+          <h1>Your first 30 days in a new city, solved.</h1>
+          <p class="tag">Arrive. Follow. Belong.</p>
+          <p class="lead">SIM card, bank account, registration, transport, insurance. First Month puts every task in the
+            right order, with deadlines, documents and clear steps for your city.</p>
+          <div class="actions">
+            <a class="btn btn-solid" href="#join">Get early access</a>
+            <a class="btn btn-line" href="#how">See how it works</a>
+          </div>
+        </div>
+        <div class="phone" role="img" aria-label="Preview of a First Month daily plan">
+          <h4>Welcome, Sofia</h4>
+          <small>Day 2 of 30</small>
+          <div class="bar"><b></b></div>
+          <div class="task done"><span class="dot"></span>
+            <div><em>Get a local SIM card</em><span>Done, 10:40</span></div>
+          </div>
+          <div class="task t1"><span class="dot"></span>
+            <div><em>Register your address</em><span>Due in 3 days. Bring passport and lease</span></div>
+          </div>
+          <div class="task t2"><span class="dot"></span>
+            <div><em>Open a bank account</em><span>Needs your address first</span></div>
+          </div>
+          <div class="task t3"><span class="dot"></span>
+            <div><em>Buy a transport card</em><span>Student discount available</span></div>
+          </div>
+          <div class="task t4"><span class="dot"></span>
+            <div><em>Join the newcomer chat</em><span>312 people in your city</span></div>
+          </div>
+        </div>
       </div>
-    </div>
-    <div class="phone" role="img" aria-label="Preview of a First Month daily plan">
-      <h4>Welcome, Aiko</h4>
-      <small>Day 2 of 30</small>
-      <div class="bar"><b></b></div>
-      <div class="task done"><span class="dot"></span><div><em>Get a local SIM card</em><span>Done, 10:40</span></div></div>
-      <div class="task t1"><span class="dot"></span><div><em>Register your address</em><span>Due in 3 days. Bring passport and lease</span></div></div>
-      <div class="task t2"><span class="dot"></span><div><em>Open a bank account</em><span>Needs your address first</span></div></div>
-      <div class="task t3"><span class="dot"></span><div><em>Buy a transport card</em><span>Student discount available</span></div></div>
-      <div class="task t4"><span class="dot"></span><div><em>Join the newcomer chat</em><span>312 people in your city</span></div></div>
-    </div>
-  </div>
-</section>
+    </section>
 
-<section id="how">
-  <div class="wrap">
-    <div class="head">
-      <h2>A calm plan in about two minutes</h2>
-      <p class="lead">No more digging through forums and group chats. Tell us a little, and the app does the sorting.</p>
-    </div>
-    <div class="steps">
-      <div class="step"><div class="n">1</div><h3>Tell us about you</h3><p>Choose your city, your status (student, worker or family) and your arrival date.</p></div>
-      <div class="step"><div class="n">2</div><h3>Get your 30-day plan</h3><p>Every task arrives in the right order, so you never need a bank account before you have an address.</p></div>
-      <div class="step"><div class="n">3</div><h3>Follow it day by day</h3><p>Tick tasks off, get reminders before deadlines, and settle in without the stress.</p></div>
-    </div>
-  </div>
-</section>
-
-<section id="features" class="features">
-  <div class="wrap">
-    <div class="head">
-      <h2>Everything a newcomer needs, in one pocket</h2>
-    </div>
-    <div class="grid">
-      <div class="card c1 wide"><div class="ic">🗓</div><h3>Personalized 30-day roadmap</h3><p>A task order built around your status, arrival date and country of origin, with a deadline for each step.</p></div>
-      <div class="card c2 wide"><div class="ic">📋</div><h3>Step-by-step task guides</h3><p>Clear steps, required documents, costs and the best options for SIM cards, banks, registration, transport and health insurance.</p></div>
-      <div class="card c3"><div class="ic">🔔</div><h3>Smart reminders</h3><p>A gentle nudge before every deadline, like "register within 5 days".</p></div>
-      <div class="card c4"><div class="ic">🗂</div><h3>Document wallet</h3><p>Know what to bring to each place, and keep your checklist in one spot.</p></div>
-      <div class="card c5"><div class="ic">📍</div><h3>Local map</h3><p>SIM shops, bank branches and municipal offices, plus a community of fellow newcomers.</p></div>
-    </div>
-  </div>
-</section>
-
-<section id="pricing">
-  <div class="wrap">
-    <div class="head">
-      <h2>Start free. Upgrade when you need more.</h2>
-      <p class="lead">Far less than a relocation agency, and it pays for itself the first time it saves you from a missed deadline.</p>
-    </div>
-    <div class="plans">
-      <div class="plan">
-        <h3>Free</h3>
-        <div class="price">€0</div>
-        <ul>
-          <li>Basic first-month checklist</li>
-          <li>Core task guides</li>
-          <li>Local map</li>
-        </ul>
-        <a class="btn btn-line" href="#join">Start free</a>
+    <section id="how">
+      <div class="wrap">
+        <div class="head">
+          <h2>A calm plan in about two minutes</h2>
+          <p class="lead">No more digging through forums and group chats. Tell us a little, and the app does the
+            sorting.</p>
+        </div>
+        <div class="steps">
+          <div class="step">
+            <div class="n">1</div>
+            <h3>Tell us about you</h3>
+            <p>Choose your city, your status (student, worker or family) and your arrival date.</p>
+          </div>
+          <div class="step">
+            <div class="n">2</div>
+            <h3>Get your 30-day plan</h3>
+            <p>Every task arrives in the right order, so you never need a bank account before you have an address.</p>
+          </div>
+          <div class="step">
+            <div class="n">3</div>
+            <h3>Follow it day by day</h3>
+            <p>Tick tasks off, get reminders before deadlines, and settle in without the stress.</p>
+          </div>
+        </div>
       </div>
-      <div class="plan pro">
-        <h3>Premium</h3>
-        <div class="price">€2.99 <small>/ month</small></div>
-        <ul>
-          <li>Full personalization</li>
-          <li>Smart deadline reminders</li>
-          <li>Document wallet</li>
-          <li>Offline mode</li>
-        </ul>
-        <a class="btn" href="#join">Choose Premium</a>
+    </section>
+
+    <section id="features" class="features">
+      <div class="wrap">
+        <div class="head">
+          <h2>Everything a newcomer needs, in one pocket</h2>
+        </div>
+        <div class="grid">
+          <div class="card c1 wide">
+            <h3>Personalized 30-day roadmap</h3>
+            <p>A task order built around your status, arrival date and country of origin, with a deadline for each step.
+            </p>
+          </div>
+          <div class="card c2 wide">
+            <h3>Step-by-step task guides</h3>
+            <p>Clear steps, required documents, costs and the best options for SIM cards, banks, registration, transport
+              and health insurance.</p>
+          </div>
+          <div class="card c3">
+            <h3>Smart reminders</h3>
+            <p>A gentle nudge before every deadline, like "register within 5 days".</p>
+          </div>
+          <div class="card c4">
+            <h3>Document wallet</h3>
+            <p>Know what to bring to each place, and keep your checklist in one spot.</p>
+          </div>
+          <div class="card c5">
+            <h3>Local map</h3>
+            <p>SIM shops, bank branches and municipal offices, plus a community of fellow newcomers.</p>
+          </div>
+        </div>
       </div>
-    </div>
-    <p class="note">Prefer to pay once? A city pack is also available for €4.99 to €9.99.</p>
-  </div>
-</section>
+    </section>
 
-<section id="partners" class="partners">
-  <div class="wrap">
-    <div>
-      <h2>Welcoming newcomers together</h2>
-      <p class="lead" style="color:var(--ink)">Universities, banks and telecoms help us keep every guide accurate, and make arrival smoother for the people they welcome.</p>
-      <a class="btn btn-solid" href="#join">Become a partner</a>
-    </div>
-    <div class="pl">
-      <div><b>Universities</b><span>Add First Month to your orientation week and onboarding portal.</span></div>
-      <div><b>Banks and telecoms</b><span>Be the trusted first choice when newcomers open an account or pick a plan.</span></div>
-      <div><b>Local editors</b><span>Guides are reviewed every quarter by people who live in the city.</span></div>
-    </div>
-  </div>
-</section>
+    <section id="pricing">
+      <div class="wrap">
+        <div class="head">
+          <h2>Start free. Upgrade when you need more.</h2>
+          <p class="lead">Far less than a relocation agency, and it pays for itself the first time it saves you from a
+            missed deadline.</p>
+        </div>
+        <div class="plans">
+          <div class="plan">
+            <h3>Free</h3>
+            <div class="price">€0</div>
+            <ul>
+              <li>Basic first-month checklist</li>
+              <li>Core task guides</li>
+              <li>Local map</li>
+            </ul>
+            <a class="btn btn-line" href="#join">Start free</a>
+          </div>
+          <div class="plan pro">
+            <h3>Premium</h3>
+            <div class="price">€2.99 <small>/ month</small></div>
+            <ul>
+              <li>Full personalization</li>
+              <li>Smart deadline reminders</li>
+              <li>Document wallet</li>
+              <li>Offline mode</li>
+            </ul>
+            <a class="btn" href="#join">Choose Premium</a>
+          </div>
+        </div>
+        <p class="note">Prefer to pay once? A city pack is also available for €4.99 to €9.99.</p>
+      </div>
+    </section>
 
-<section id="join" class="cta">
-  <div class="wrap">
-    <h2>Your first month starts now.</h2>
-    <p class="lead">Join the early access list and we will let you know as soon as First Month opens in your city.</p>
-    <div class="form">
-      <input type="email" placeholder="Your email address" aria-label="Email address">
-      <a class="btn btn-solid" href="#join">Join early access</a>
-    </div>
-  </div>
-</section>
-</main>
+    <section id="partners" class="partners">
+      <div class="wrap">
+        <div>
+          <h2>Welcoming newcomers together</h2>
+          <p class="lead" style="color:var(--ink)">Universities, banks and telecoms help us keep every guide accurate,
+            and make arrival smoother for the people they welcome.</p>
+          <a class="btn btn-solid" href="#join">Become a partner</a>
+        </div>
+        <div class="pl">
+          <div><b>Universities</b><span>Add First Month to your orientation week and onboarding portal.</span></div>
+          <div><b>Banks and telecoms</b><span>Be the trusted first choice when newcomers open an account or pick a
+              plan.</span></div>
+          <div><b>Local editors</b><span>Guides are reviewed every quarter by people who live in the city.</span></div>
+        </div>
+      </div>
+    </section>
 
-<footer>
-  <div class="wrap">
-    <a class="logo" href="#top"><i></i>First Month</a>
-    <nav aria-label="Footer">
-      <a href="#how">How it works</a>
-      <a href="#pricing">Pricing</a>
-      <a href="#partners">Partners</a>
-      <a href="#join">Contact</a>
-    </nav>
-    <small>© 2026 First Month. Arrive. Follow. Belong.</small>
-  </div>
-</footer>
+    <section id="join" class="cta">
+      <div class="wrap">
+        <h2>Your first month starts now.</h2>
+        <p class="lead">Join the early access list and we will let you know as soon as First Month opens in your city.
+        </p>
+        <div class="form">
+          <input type="email" placeholder="Your email address" aria-label="Email address">
+          <a class="btn btn-solid" href="#join">Join early access</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <a class="logo" href="#top"><i></i>First Month</a>
+      <nav aria-label="Footer">
+        <a href="#how">How it works</a>
+        <a href="#pricing">Pricing</a>
+        <a href="#partners">Partners</a>
+        <a href="#join">Contact</a>
+      </nav>
+      <small>© 2026 First Month</small>
+    </div>
+  </footer>
 
 </body>
+
 </html>
